@@ -208,11 +208,7 @@
   <h2>About</h2>
   <p>
     I am a Master's student in Computer Technology at Tsinghua University. My research lies in Natural Language Processing, with a particular focus on Large Language Models. I am currently a Researcher (Top Talent) at the
-    <a href="https://huggingface.co/meituan-longcat" target="_blank">LongCat Team</a> of Meituan, where I study how agents can reliably complete long-horizon tasks in complex systems, and a contributor to
-    <a href="https://huggingface.co/meituan-longcat/LongCat-2.5" target="_blank">LongCat-2.5</a>. I am also a contributor to
-    <a href="https://huggingface.co/inclusionAI/Ling-3.0-flash" target="_blank">Ling-3.0-flash</a> and
-    <a href="https://huggingface.co/inclusionAI/Ling-3.1-flash" target="_blank">Ling-3.1-flash</a> at Ant Group, whose official model cards have received
-    <span id="ling-downloads">15,000+</span> monthly downloads on Hugging Face.
+    <a href="https://huggingface.co/meituan-longcat" target="_blank">LongCat Team</a> of Meituan, where I study how agents can reliably complete long-horizon tasks in complex systems.
   </p>
   <p>
     <strong>Research interests:</strong> Machine Learning · Natural Language Processing
@@ -378,36 +374,6 @@
     } else {
       window.addEventListener("resize", fitAuthors);
     }
-  })();
-</script>
-
-<script>
-  // Live Hugging Face stats for the Ling model cards: fetched on page load,
-  // falls back to the static values above if the API is unreachable.
-  (function () {
-    var models = [
-      "inclusionAI/Ling-3.0-flash",
-      "inclusionAI/Ling-3.1-flash"
-    ];
-    var dlEl = document.getElementById("ling-downloads");
-    if (!dlEl || !window.fetch) return;
-
-    Promise.all(models.map(function (m) {
-      return fetch("https://huggingface.co/api/models/" + m, { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; });
-    })).then(function (list) {
-      var downloads = 0;
-      for (var i = 0; i < list.length; i++) {
-        if (!list[i]) return; // keep static fallback when any card fails
-        downloads += list[i].downloads || 0;
-      }
-      var roundDown = function (v) {
-        var step = v >= 10000 ? 1000 : 100;
-        return Math.floor(v / step) * step;
-      };
-      dlEl.textContent = roundDown(downloads).toLocaleString("en-US") + "+";
-    });
   })();
 </script>
 
